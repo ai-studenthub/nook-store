@@ -1,48 +1,35 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c2410c">
 <title>Nook — Online Store</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf8f5;--sf:#fff;--tx:#1d1b18;--mu:#6e6a63;--bd:#e7e2da;--ac:#c2410c;--ac2:#fff1e8;--ok:#15803d}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--sf:#211e1b;--tx:#f3efe8;--mu:#a39d93;--bd:#35302b;--ac:#fb923c;--ac2:#2c2118;--ok:#4ade80}}
-:root[data-theme="dark"]{--bg:#171513;--sf:#211e1b;--tx:#f3efe8;--mu:#a39d93;--bd:#35302b;--ac:#fb923c;--ac2:#2c2118;--ok:#4ade80}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*,*:before,*:after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit;color:inherit}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;color:var(--ac);cursor:pointer}nav{display:flex;gap:4px;margin-left:auto}
-nav a{padding:6px 12px;border-radius:8px;color:var(--tx);text-decoration:none;cursor:pointer}nav a.on,nav a:hover{background:var(--ac2);color:var(--ac)}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
-.btn{background:var(--ac);color:#fff;border:0;padding:9px 16px;border-radius:9px;cursor:pointer;font-weight:600}.btn.g{background:var(--ac2);color:var(--ac)}.btn.s{padding:5px 10px;font-size:13px}.btn[disabled]{opacity:.5}
-.in{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:8px 11px;width:100%}
-.hero{background:var(--ac2);border-radius:18px;padding:36px 24px;margin-bottom:24px}.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px}.hero p{color:var(--mu);margin:0 0 16px;max-width:520px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.img{background:var(--ac2);font-size:64px;text-align:center;padding:22px 0;cursor:pointer}.cb{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.pr{font-weight:700}.mu{color:var(--mu);font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.bar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:16px}@media(max-width:600px){.bar{grid-template-columns:1fr}}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:700px){.two{grid-template-columns:1fr}}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);font-size:14px}
-.sc{overflow-x:auto}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}.stat{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}
-.pan{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
-.tag{font-size:12px;background:var(--ac2);color:var(--ac);padding:2px 8px;border-radius:20px;width:fit-content}
-#toasts{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));right:14px;z-index:20;display:flex;flex-direction:column;gap:8px}.toast{background:var(--ok);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 4px 14px #0003;max-width:290px}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;width:54px;height:54px;border-radius:50%;font-size:24px;border:0;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 4px 14px #0004}
-.chat{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:10;width:min(360px,calc(100vw - 32px));height:min(480px,65vh);background:var(--sf);border:1px solid var(--bd);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 8px 30px #0004;overflow:hidden}
-.chat h4{margin:0;padding:12px 14px;background:var(--ac);color:#fff}.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.m{padding:8px 11px;border-radius:12px;max-width:85%;white-space:pre-wrap}.m.u{background:var(--ac);color:#fff;align-self:flex-end}.m.b{background:var(--ac2);align-self:flex-start}
-.chat form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--bd)}
-.mail{background:var(--bg);border:1px dashed var(--bd);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14px}
-</style></head>
-<body><div id="root"></div>
+:root{--bg:#faf8f5;--sf:#fff;--tx:#1d1b18;--mu:#706b63;--bd:#e7e2da;--ac:#c2410c;--ac2:#fff1e8;--ok:#15803d;--shadow:0 8px 28px #3020100c}
+:root[data-theme=dark]{--bg:#171513;--sf:#211e1b;--tx:#f3efe8;--mu:#aaa197;--bd:#39332d;--ac:#fb923c;--ac2:#34251b;--ok:#4ade80;--shadow:0 8px 28px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--ac);cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:14px;padding:11px max(16px,calc((100vw - 1180px)/2));flex-wrap:wrap}
+.logo{font-size:22px;font-weight:850;color:var(--ac);cursor:pointer;white-space:nowrap}nav{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap}nav a{padding:7px 10px;border-radius:9px;color:var(--tx);text-decoration:none;font-size:14px}nav a:hover,nav a.on{background:var(--ac2);color:var(--ac)}
+main{max-width:1180px;margin:auto;padding:24px 18px 100px}.btn{background:var(--ac);color:white;border:0;border-radius:10px;padding:9px 15px;font-weight:650;transition:transform .16s,filter .16s}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.alt{background:var(--ac2);color:var(--ac)}.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn.small{padding:5px 9px;font-size:13px}.iconbtn{border:1px solid var(--bd);background:var(--sf);border-radius:9px;padding:7px 10px}
+.in{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;width:100%;min-width:0}.in:focus{outline:2px solid color-mix(in srgb,var(--ac) 35%,transparent);border-color:var(--ac)}
+.hero{background:linear-gradient(125deg,var(--ac2),var(--sf));border:1px solid var(--bd);border-radius:22px;padding:clamp(24px,5vw,48px);margin-bottom:28px}.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.12;margin:0 0 12px;max-width:700px}.hero p{color:var(--mu);max-width:590px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}.card,.panel,.stat{background:var(--sf);border:1px solid var(--bd);border-radius:15px;box-shadow:var(--shadow)}.card{overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #30201018}.product-emoji{background:var(--ac2);font-size:66px;text-align:center;padding:24px;cursor:pointer}.cardbody{padding:13px;display:flex;flex-direction:column;gap:6px;flex:1}.muted{color:var(--mu);font-size:13px}.price{font-weight:800}.tag{font-size:12px;background:var(--ac2);color:var(--ac);padding:3px 8px;border-radius:20px;width:max-content}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{justify-content:space-between}.bar{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:9px;margin:14px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{padding:17px;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}.stat{padding:15px}.stat b{display:block;font-size:25px;margin-top:4px}.stat .muted{font-size:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd);font-size:14px}th{color:var(--mu);font-weight:650}.empty{padding:30px;text-align:center;color:var(--mu);border:1px dashed var(--bd);border-radius:14px}.fieldgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:22px}.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chartbox{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;min-width:0}.chartbox h3{margin:0 0 12px}.bars{height:190px;display:flex;align-items:end;gap:10px;border-bottom:1px solid var(--bd);padding:8px 4px 0}.barcol{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;justify-content:end;height:100%;gap:5px}.barfill{background:var(--ac);border-radius:6px 6px 0 0;min-height:2px}.barlabel{font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis}.donutrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--ac) 0 45%,#e9a36f 45% 70%,#8b9d83 70% 100%);position:relative}.donut:after{content:"";position:absolute;inset:29px;border-radius:50%;background:var(--sf)}.legend{display:grid;gap:8px}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--ac);margin-right:7px}.toastarea{position:fixed;right:14px;top:80px;z-index:50;display:grid;gap:8px}.toast{background:var(--ok);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);animation:slide .2s ease}.toast.error{background:#b91c1c}@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:55px;height:55px;border:0;border-radius:50%;background:var(--ac);color:#fff;font-size:23px;box-shadow:0 6px 20px #0003}.chat{position:fixed;right:18px;bottom:84px;z-index:30;width:min(380px,calc(100vw - 36px));height:min(560px,72vh);background:var(--sf);border:1px solid var(--bd);border-radius:17px;box-shadow:0 12px 40px #0004;display:flex;flex-direction:column;overflow:hidden}.chathead{background:var(--ac);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}.messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.bubble{padding:9px 12px;border-radius:13px;max-width:88%;white-space:pre-wrap}.bubble.user{background:var(--ac);color:white;align-self:flex-end}.bubble.bot{background:var(--ac2);align-self:flex-start}.chatform{display:flex;gap:7px;padding:10px;border-top:1px solid var(--bd)}.suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 9px}.suggestions button{font-size:12px}.typing:after{content:"";display:inline-block;width:18px;animation:dots 1s steps(4,end) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}.footer{color:var(--mu);text-align:center;padding:25px 0;font-size:13px}.notice{background:var(--ac2);border-radius:10px;padding:10px 12px;color:var(--mu);font-size:13px}
+@media(max-width:850px){.bar{grid-template-columns:repeat(2,1fr)}.chartgrid{grid-template-columns:1fr}header{gap:8px}nav{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap}}
+@media(max-width:600px){main{padding:16px 12px 90px}.bar,.two{grid-template-columns:1fr}.hero{padding:25px 19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-emoji{font-size:48px;padding:17px}.cardbody{padding:10px}.cardbody .row .btn{padding:6px 8px}.logo{font-size:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
 <script type="text/babel">
 const {useState,useEffect,useMemo,useRef}=React;
-const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const $=n=>"$"+Number(n).toFixed(2);
+const read=(k,d)=>{try{const x=localStorage.getItem(k);return x===null?d:JSON.parse(x)}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){console.warn("Storage unavailable",e)}};
+const money=n=>"$"+Number(n||0).toFixed(2);
 const SEED=[
 {id:1,name:"Wireless Headphones",cat:"Electronics",price:89,stock:24,emoji:"🎧",rating:4.6,desc:"Over-ear Bluetooth headphones with 30-hour battery and active noise cancelling."},
 {id:2,name:"Smart Watch",cat:"Electronics",price:149,stock:12,emoji:"⌚",rating:4.4,desc:"Fitness tracking, heart-rate monitor and sleep insights with a bright AMOLED display."},
@@ -53,152 +40,89 @@ const SEED=[
 {id:7,name:"Ceramic Coffee Mug",cat:"Home",price:14,stock:60,emoji:"☕",rating:4.8,desc:"Hand-glazed 350ml mug, microwave and dishwasher safe."},
 {id:8,name:"Desk Lamp",cat:"Home",price:45,stock:15,emoji:"💡",rating:4.5,desc:"Dimmable LED lamp with three colour temperatures and a USB charging port."},
 {id:9,name:"Yoga Mat",cat:"Sports",price:32,stock:22,emoji:"🧘",rating:4.6,desc:"6mm non-slip eco-friendly mat with a carrying strap."},
-{id:10,name:"Water Bottle",cat:"Sports",price:24,stock:2,emoji:"🍶",rating:4.7,desc:"Insulated stainless steel bottle keeping drinks cold 24h or hot 12h."}];
-const SEEDO=[
+{id:10,name:"Water Bottle",cat:"Sports",price:24,stock:2,emoji:"🍶",rating:4.7,desc:"Insulated stainless steel bottle keeping drinks cold 24h or hot 12h."}
+];
+const SEED_ORDERS=[
 {id:"ORD-1001",date:"2026-11-24",customer:"Ayesha Khan",email:"ayesha@example.com",items:[{id:1,name:"Wireless Headphones",price:89,qty:1,cat:"Electronics"}],total:89,status:"Delivered"},
 {id:"ORD-1002",date:"2026-11-27",customer:"Bilal Ahmed",email:"bilal@example.com",items:[{id:4,name:"Canvas Backpack",price:59,qty:1,cat:"Fashion"},{id:7,name:"Ceramic Coffee Mug",price:14,qty:2,cat:"Home"}],total:87,status:"Shipped"},
-{id:"ORD-1003",date:"2026-11-30",customer:"Sara Malik",email:"sara@example.com",items:[{id:3,name:"Mechanical Keyboard",price:109,qty:1,cat:"Electronics"}],total:109,status:"Processing"}];
-// After deploying the server, paste its address here (no trailing slash).
+{id:"ORD-1003",date:"2026-11-30",customer:"Sara Malik",email:"sara@example.com",items:[{id:3,name:"Mechanical Keyboard",price:109,qty:1,cat:"Electronics"}],total:109,status:"Processing"}
+];
 const API_URL="https://nook-chat.reshailamir3.workers.dev";
-const hashRoute=()=>(location.hash||"#home").slice(1);
-
+const routeNow=()=>((location.hash||"#home").slice(1));
 function App(){
-const [products,setP]=useState(()=>ld("nk_p",SEED));
-const [orders,setO]=useState(()=>ld("nk_o",SEEDO));
-const [cart,setC]=useState(()=>ld("nk_c",[]));
-const [route,setR]=useState(hashRoute());
-const [toasts,setT]=useState([]);const [chat,setChat]=useState(false);const [last,setLast]=useState(null);
-useEffect(()=>{const f=()=>{setR(hashRoute());scrollTo(0,0)};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
-useEffect(()=>sv("nk_p",products),[products]);useEffect(()=>sv("nk_o",orders),[orders]);useEffect(()=>sv("nk_c",cart),[cart]);
-const go=r=>{location.hash=r};
-const toast=m=>{const id=Date.now()+Math.random();setT(t=>[...t,{id,m}]);setTimeout(()=>setT(t=>t.filter(x=>x.id!==id)),4500)};
-const add=(p,q=1)=>{setC(c=>{const e=c.find(x=>x.id===p.id);return e?c.map(x=>x.id===p.id?{...x,qty:Math.min(p.stock,x.qty+q)}:x):[...c,{id:p.id,qty:q}]});toast("🛒 Added "+p.name+" to cart")};
-const lines=cart.map(c=>({...products.find(p=>p.id===c.id),qty:c.qty})).filter(l=>l.name);
-const total=lines.reduce((s,l)=>s+l.price*l.qty,0);const count=cart.reduce((s,c)=>s+c.qty,0);
-const place=f=>{
-const id="ORD-"+(1001+orders.length);
-const o={id,date:new Date().toISOString().slice(0,10),customer:f.name,email:f.email,items:lines.map(l=>({id:l.id,name:l.name,price:l.price,qty:l.qty,cat:l.cat})),total,status:"Processing"};
-setO([...orders,o]);setP(ps=>ps.map(p=>{const l=lines.find(x=>x.id===p.id);return l?{...p,stock:Math.max(0,p.stock-l.qty)}:p}));
-setC([]);setLast(o);toast("✅ Order "+id+" placed! Confirmation sent to "+f.email);go("confirmed");};
-const pid=route.startsWith("product-")?+route.slice(8):null;
-let page;
-if(pid)page=<Detail p={products.find(p=>p.id===pid)} add={add} go={go}/>;
-else if(route==="shop")page=<Shop products={products} add={add} go={go}/>;
-else if(route==="cart")page=<Cart lines={lines} total={total} setC={setC} go={go}/>;
-else if(route==="checkout")page=<Checkout lines={lines} total={total} place={place} go={go}/>;
-else if(route==="confirmed")page=<Confirmed o={last} go={go}/>;
-else if(route==="admin")page=<Admin products={products} setP={setP} orders={orders} setO={setO} toast={toast}/>;
-else page=<Home products={products} add={add} go={go}/>;
-const nav=(r,l)=><a className={route===r?"on":""} onClick={()=>go(r)}>{l}</a>;
-return <>
-<header><span className="logo" onClick={()=>go("home")}>🧺 Nook</span>
-<nav>{nav("home","Home")}{nav("shop","Shop")}{nav("cart","Cart ("+count+")")}{nav("admin","Admin")}</nav></header>
-<div id="toasts">{toasts.map(t=><div key={t.id} className="toast">{t.m}</div>)}</div>
-<main>{page}</main>
-<button className="fab" aria-label="Open assistant" onClick={()=>setChat(!chat)}>{chat?"✕":"💬"}</button>
-{chat&&<Chat products={products} add={add}/>}
-</>}
-
-function PCard({p,add,go}){return <div className="card">
-<div className="img" onClick={()=>go("product-"+p.id)}>{p.emoji}</div>
-<div className="cb"><span className="tag">{p.cat}</span><b>{p.name}</b><span className="mu">★ {p.rating} · {p.stock>0?(p.stock<5?"Only "+p.stock+" left":"In stock"):"Sold out"}</span>
-<div className="row" style={{marginTop:"auto",justifyContent:"space-between"}}><span className="pr">{$(p.price)}</span>
-<button className="btn s" disabled={!p.stock} onClick={()=>add(p)}>Add</button></div></div></div>}
-
-function Home({products,add,go}){return <>
-<div className="hero"><h1>Everyday things, thoughtfully chosen.</h1><p>Browse our collection or ask the assistant in the corner for recommendations.</p><button className="btn" onClick={()=>go("shop")}>Shop now</button></div>
-<h2>Top rated</h2>
-<div className="grid">{[...products].sort((a,b)=>b.rating-a.rating).slice(0,4).map(p=><PCard key={p.id} p={p} add={add} go={go}/>)}</div></>}
-
-function Shop({products,add,go}){
-const [q,setQ]=useState("");const [cat,setCat]=useState("All");const [sort,setS]=useState("def");
-const cats=["All",...new Set(products.map(p=>p.cat))];
-const list=useMemo(()=>{let l=products.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+p.desc).toLowerCase().includes(q.toLowerCase()));
-if(sort==="lo")l=[...l].sort((a,b)=>a.price-b.price);if(sort==="hi")l=[...l].sort((a,b)=>b.price-a.price);if(sort==="rt")l=[...l].sort((a,b)=>b.rating-a.rating);return l},[products,q,cat,sort]);
-return <><h2>Shop</h2><div className="bar">
-<input className="in" placeholder="Search products…" value={q} onChange={e=>setQ(e.target.value)}/>
-<select className="in" value={cat} onChange={e=>setCat(e.target.value)}>{cats.map(c=><option key={c}>{c}</option>)}</select>
-<select className="in" value={sort} onChange={e=>setS(e.target.value)}><option value="def">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rt">Top rated</option></select></div>
-{list.length?<div className="grid">{list.map(p=><PCard key={p.id} p={p} add={add} go={go}/>)}</div>:<p className="mu">No products match your search.</p>}</>}
-
-function Detail({p,add,go}){const [q,setQ]=useState(1);
-if(!p)return <p>Product not found. <a onClick={()=>go("shop")}>Back to shop</a></p>;
-return <div className="two"><div className="img" style={{fontSize:140,borderRadius:16,cursor:"default"}}>{p.emoji}</div>
-<div><span className="tag">{p.cat}</span><h1 style={{margin:"8px 0"}}>{p.name}</h1><div className="mu">★ {p.rating} · {p.stock} in stock</div>
-<p>{p.desc}</p><div className="pr" style={{fontSize:26,margin:"12px 0"}}>{$(p.price)}</div>
-<div className="row"><input className="in" type="number" min="1" max={p.stock} value={q} style={{width:80}} onChange={e=>setQ(Math.max(1,+e.target.value||1))}/>
-<button className="btn" disabled={!p.stock} onClick={()=>add(p,q)}>Add to cart</button><button className="btn g" onClick={()=>go("shop")}>Back</button></div></div></div>}
-
-function Cart({lines,total,setC,go}){
-if(!lines.length)return <><h2>Your cart</h2><p className="mu">Your cart is empty.</p><button className="btn" onClick={()=>go("shop")}>Browse products</button></>;
-const upd=(id,q)=>setC(c=>q<1?c.filter(x=>x.id!==id):c.map(x=>x.id===id?{...x,qty:q}:x));
-return <><h2>Your cart</h2><div className="pan sc"><table><tbody>{lines.map(l=><tr key={l.id}>
-<td style={{fontSize:28}}>{l.emoji}</td><td><b>{l.name}</b><div className="mu">{$(l.price)}</div></td>
-<td><div className="row"><button className="btn g s" onClick={()=>upd(l.id,l.qty-1)}>−</button>{l.qty}<button className="btn g s" disabled={l.qty>=l.stock} onClick={()=>upd(l.id,l.qty+1)}>+</button></div></td>
-<td className="pr">{$(l.price*l.qty)}</td></tr>)}</tbody></table></div>
-<div className="row" style={{justifyContent:"space-between"}}><h3>Total: {$(total)}</h3><button className="btn" onClick={()=>go("checkout")}>Checkout</button></div></>}
-
-function Checkout({lines,total,place,go}){
-const [f,setF]=useState({name:"",email:"",address:"",card:""});const set=k=>e=>setF({...f,[k]:e.target.value});
-if(!lines.length)return <p>Your cart is empty. <a onClick={()=>go("shop")}>Shop</a></p>;
-const ok=f.name&&/\S+@\S+\.\S+/.test(f.email)&&f.address&&f.card.length>=4;
-return <><h2>Checkout</h2><div className="two"><div className="pan"><div className="fg" style={{gridTemplateColumns:"1fr"}}>
-<input className="in" placeholder="Full name" value={f.name} onChange={set("name")}/><input className="in" placeholder="Email" value={f.email} onChange={set("email")}/>
-<input className="in" placeholder="Shipping address" value={f.address} onChange={set("address")}/><input className="in" placeholder="Card number (demo only, no real payment)" value={f.card} onChange={set("card")}/></div></div>
-<div className="pan"><h3 style={{marginTop:0}}>Order summary</h3>{lines.map(l=><div key={l.id} className="row" style={{justifyContent:"space-between"}}><span>{l.emoji} {l.name} × {l.qty}</span><span>{$(l.price*l.qty)}</span></div>)}
-<hr style={{borderColor:"var(--bd)"}}/><div className="row pr" style={{justifyContent:"space-between"}}><span>Total</span><span>{$(total)}</span></div>
-<button className="btn" style={{marginTop:12,width:"100%"}} disabled={!ok} onClick={()=>place(f)}>Place order</button></div></div></>}
-
-function Confirmed({o,go}){
-if(!o)return <p>No recent order. <a onClick={()=>go("shop")}>Shop</a></p>;
-const msg="To: "+o.email+"\nSubject: Order "+o.id+" confirmed\n\nHi "+o.customer.split(" ")[0]+",\n\nThanks for your order! Here’s your summary:\n"+o.items.map(i=>"• "+i.name+" × "+i.qty+" — "+$(i.price*i.qty)).join("\n")+"\n\nTotal: "+$(o.total)+"\nWe’ll email you again when it ships.\n\n— The Nook team";
-return <><h2>✅ Thank you, order {o.id} is confirmed</h2><p className="mu">This is the automated confirmation message generated for the customer:</p><div className="mail">{msg}</div>
-<button className="btn" style={{marginTop:14}} onClick={()=>go("shop")}>Continue shopping</button></>}
-
-const blank={name:"",cat:"Electronics",price:"",stock:"",emoji:"📦",rating:4.5,desc:""};
-function Admin({products,setP,orders,setO,toast}){
-const [f,setF]=useState(blank);const [eid,setE]=useState(null);const set=k=>e=>setF({...f,[k]:e.target.value});
-const rev=orders.reduce((s,o)=>s+o.total,0);
-const byCat={};orders.forEach(o=>o.items.forEach(i=>{byCat[i.cat]=(byCat[i.cat]||0)+i.price*i.qty}));const mx=Math.max(1,...Object.values(byCat));
-const save=()=>{if(!f.name||!f.price)return toast("⚠️ Name and price are required");
-const p={...f,price:+f.price,stock:+f.stock||0,rating:+f.rating||4};
-if(eid){setP(ps=>ps.map(x=>x.id===eid?{...p,id:eid}:x));toast("Product updated")}else{setP(ps=>[...ps,{...p,id:Date.now()}]);toast("Product added")}
-setF(blank);setE(null)};
-return <><h2>Admin dashboard</h2>
-<div className="stats"><div className="stat"><span className="mu">Revenue</span><b>{$(rev)}</b></div><div className="stat"><span className="mu">Orders</span><b>{orders.length}</b></div>
-<div className="stat"><span className="mu">Avg. order</span><b>{$(orders.length?rev/orders.length:0)}</b></div><div className="stat"><span className="mu">Low stock (&lt;5)</span><b>{products.filter(p=>p.stock<5).length}</b></div></div>
-<div className="pan"><h3 style={{marginTop:0}}>Sales by category</h3>{Object.entries(byCat).map(([c,v])=><div key={c} className="row" style={{marginBottom:6}}><span style={{width:100}}>{c}</span>
-<div style={{flex:1,background:"var(--ac2)",borderRadius:6}}><div style={{width:v/mx*100+"%",background:"var(--ac)",height:14,borderRadius:6}}/></div><span>{$(v)}</span></div>)}</div>
-<div className="pan"><h3 style={{marginTop:0}}>{eid?"Edit product":"Add product"}</h3><div className="fg">
-<input className="in" placeholder="Name" value={f.name} onChange={set("name")}/><input className="in" placeholder="Category" value={f.cat} onChange={set("cat")}/>
-<input className="in" type="number" placeholder="Price" value={f.price} onChange={set("price")}/><input className="in" type="number" placeholder="Stock" value={f.stock} onChange={set("stock")}/>
-<input className="in" placeholder="Emoji" value={f.emoji} onChange={set("emoji")}/></div>
-<textarea className="in" rows="2" placeholder="Description" value={f.desc} onChange={set("desc")}/>
-<div className="row" style={{marginTop:10}}><button className="btn" onClick={save}>{eid?"Save changes":"Add product"}</button>{eid&&<button className="btn g" onClick={()=>{setF(blank);setE(null)}}>Cancel</button>}</div></div>
-<div className="pan sc"><h3 style={{marginTop:0}}>Products</h3><table><thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody>{products.map(p=><tr key={p.id}>
-<td>{p.emoji}</td><td>{p.name}</td><td>{p.cat}</td><td>{$(p.price)}</td><td>{p.stock}</td>
-<td><div className="row"><button className="btn g s" onClick={()=>{setF(p);setE(p.id);scrollTo(0,0)}}>Edit</button><button className="btn g s" onClick={()=>{if(confirm("Delete "+p.name+"?")){setP(ps=>ps.filter(x=>x.id!==p.id));toast("Product deleted")}}}>Delete</button></div></td></tr>)}</tbody></table></div>
-<div className="pan sc"><h3 style={{marginTop:0}}>Orders</h3><table><thead><tr><th>ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>{[...orders].reverse().map(o=><tr key={o.id}>
-<td>{o.id}</td><td>{o.date}</td><td>{o.customer}</td><td>{o.items.reduce((s,i)=>s+i.qty,0)}</td><td>{$(o.total)}</td>
-<td><select className="in" value={o.status} onChange={e=>{setO(os=>os.map(x=>x.id===o.id?{...x,status:e.target.value}:x));toast("📧 Status email sent to "+o.email)}}>{["Processing","Shipped","Delivered","Cancelled"].map(s=><option key={s}>{s}</option>)}</select></td></tr>)}</tbody></table></div></>}
-
-function Chat({products,add}){
-const [msgs,setM]=useState([{r:"b",t:"Hi! I’m Nook’s assistant. Ask me about products, prices or recommendations."}]);
-const [v,setV]=useState("");const [busy,setB]=useState(false);const ai=true;const end=useRef();
-useEffect(()=>{end.current&&end.current.scrollIntoView()},[msgs]);
-const local=q=>{q=q.toLowerCase();const hit=products.filter(p=>q.includes(p.name.toLowerCase())||q.includes(p.cat.toLowerCase()));
-const m=q.match(/under\s*\$?(\d+)/);
-if(m){const l=products.filter(p=>p.price<=+m[1]&&p.stock);return l.length?"Under $"+m[1]+": "+l.map(p=>p.name+" ("+$(p.price)+")").join(", "):"Nothing in stock under that price."}
-if(hit.length)return hit.map(p=>p.name+" — "+$(p.price)+", "+p.stock+" in stock. "+p.desc).join("\n");
-if(/recommend|best|suggest|popular/.test(q)){const t=[...products].sort((a,b)=>b.rating-a.rating).slice(0,3);return "Top rated: "+t.map(p=>p.name+" (★"+p.rating+", "+$(p.price)+")").join(", ")}
-return "I can help with product details, prices and recommendations. Try “best sports items” or “anything under $50”."};
-const send=async e=>{e.preventDefault();const q=v.trim();if(!q||busy)return;setV("");const h=[...msgs,{r:"u",t:q}];setM(h);setB(true);
-let a;
-try{const r=await fetch(API_URL+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:h.slice(1).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t})),catalog:products.map(p=>({name:p.name,category:p.cat,price:p.price,stock:p.stock,rating:p.rating,about:p.desc}))})});const d=await r.json();a=d.reply||null}catch(err){a=null}
-setM(m=>[...m,{r:"b",t:a||local(q)}]);setB(false)};
-return <div className="chat"><h4>🤖 Shopping assistant {ai?"":"(basic mode)"}</h4>
-<div className="msgs">{msgs.map((m,i)=><div key={i} className={"m "+m.r}>{m.t}</div>)}{busy&&<div className="m b">Typing…</div>}<div ref={end}/></div>
-<form onSubmit={send}><input className="in" placeholder="Ask about a product…" value={v} onChange={e=>setV(e.target.value)}/><button className="btn">Send</button></form></div>}
-
+ const [products,setProducts]=useState(()=>read("nk_p",SEED));
+ const [orders,setOrders]=useState(()=>read("nk_o",SEED_ORDERS));
+ const [cart,setCart]=useState(()=>read("nk_c",[]));
+ const [wishlist,setWishlist]=useState(()=>read("nk_w",[]));
+ const [compare,setCompare]=useState(()=>read("nk_cmp",[]));
+ const [theme,setTheme]=useState(()=>read("nk_theme","light"));
+ const [route,setRoute]=useState(routeNow);
+ const [toasts,setToasts]=useState([]);
+ const [chatOpen,setChatOpen]=useState(false);
+ const [recentSearch,setRecentSearch]=useState(()=>read("nk_searches",[]));
+ const [lastOrder,setLastOrder]=useState(null);
+ const [loading,setLoading]=useState(false);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;save("nk_theme",theme)},[theme]);
+ useEffect(()=>{const fn=()=>{setRoute(routeNow());window.scrollTo(0,0)};addEventListener("hashchange",fn);return()=>removeEventListener("hashchange",fn)},[]);
+ useEffect(()=>save("nk_p",products),[products]);useEffect(()=>save("nk_o",orders),[orders]);useEffect(()=>save("nk_c",cart),[cart]);useEffect(()=>save("nk_w",wishlist),[wishlist]);useEffect(()=>save("nk_cmp",compare),[compare]);useEffect(()=>save("nk_searches",recentSearch),[recentSearch]);
+ const go=r=>{location.hash=r};const toast=(msg,error=false)=>{const id=Date.now()+Math.random();setToasts(t=>[...t,{id,msg,error}]);setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),3600)};
+ const add=(p,qty=1)=>{setCart(old=>{const found=old.find(x=>x.id===p.id);const next=found?old.map(x=>x.id===p.id?{...x,qty:Math.min(p.stock,x.qty+qty)}:x):[...old,{id:p.id,qty:Math.min(p.stock,qty)}];return next});toast("Added "+p.name+" to your cart")};
+ const toggleWish=p=>{setWishlist(w=>w.includes(p.id)?w.filter(id=>id!==p.id):[...w,p.id]);toast(wishlist.includes(p.id)?"Removed from wishlist":"Added to wishlist")};
+ const toggleCompare=p=>{if(compare.includes(p.id)){setCompare(c=>c.filter(id=>id!==p.id));return}if(compare.length>=4){toast("Compare up to 4 products",true);return}setCompare(c=>[...c,p.id]);toast("Added to comparison")};
+ const lines=cart.map(c=>({...products.find(p=>p.id===c.id),qty:c.qty})).filter(x=>x.name);
+ const total=lines.reduce((s,x)=>s+x.price*x.qty,0),count=cart.reduce((s,x)=>s+x.qty,0);
+ const placeOrder=form=>{const id="ORD-"+(1001+orders.length);const order={id,date:new Date().toISOString().slice(0,10),customer:form.name,email:form.email,items:lines.map(x=>({id:x.id,name:x.name,price:x.price,qty:x.qty,cat:x.cat})),total,status:"Processing"};setOrders(o=>[...o,order]);setProducts(ps=>ps.map(p=>{const l=lines.find(x=>x.id===p.id);return l?{...p,stock:Math.max(0,p.stock-l.qty)}:p}));setCart([]);setLastOrder(order);toast("Order "+id+" placed successfully");go("confirmed")};
+ const selected=products.filter(p=>compare.includes(p.id));
+ let page;
+ const shared={products,orders,cart,lines,total,add,go,toast,wishlist,toggleWish,compare,toggleCompare,recentSearch,setRecentSearch};
+ if(route.startsWith("product-"))page=<Detail {...shared} p={products.find(p=>p.id===Number(route.slice(8)))}/>;
+ else if(route==="shop")page=<Shop {...shared}/>;
+ else if(route==="cart")page=<Cart {...shared} setCart={setCart}/>;
+ else if(route==="checkout")page=<Checkout {...shared} placeOrder={placeOrder}/>;
+ else if(route==="confirmed")page=<Confirmed order={lastOrder} go={go}/>;
+ else if(route==="wishlist")page=<Wishlist {...shared}/>;
+ else if(route==="compare")page=<Compare products={selected} toggleCompare={toggleCompare} add={add}/>;
+ else if(route==="orders")page=<OrdersPage orders={orders}/>;
+ else if(route==="admin")page=<Admin {...shared} setProducts={setProducts} setOrders={setOrders}/>;
+ else page=<Home {...shared}/>;
+ const nav=(r,label,badge)=> <a className={route===r?"on":""} href={"#"+r}>{label}{badge!==undefined?" ("+badge+")":""}</a>;
+ return <><header><span className="logo" onClick={()=>go("home")}>🧺 Nook</span><nav>{nav("home","Home")}{nav("shop","Shop")}{nav("wishlist","♡ Wishlist",wishlist.length)}{nav("compare","Compare",compare.length)}{nav("orders","My Orders")}{nav("cart","Cart",count)}{nav("admin","Admin")}</nav><button className="iconbtn" title="Toggle theme" onClick={()=>setTheme(t=>t==="dark"?"light":"dark")}>{theme==="dark"?"☀️ Light":"🌙 Dark"}</button></header>
+ <div className="toastarea" aria-live="polite">{toasts.map(t=><div className={"toast "+(t.error?"error":"")} key={t.id}>{t.msg}</div>)}</div>
+ <main>{loading&&<div className="notice">Loading…</div>}{page}<div className="footer">Nook · Thoughtfully chosen everyday things · Demo storefront</div></main>
+ <button className="fab" onClick={()=>setChatOpen(v=>!v)} aria-label="Open shopping assistant">{chatOpen?"×":"💬"}</button>{chatOpen&&<Chat products={products} add={add} toast={toast}/>}</>;
+}
+function ProductCard({p,add,go,wishlist,toggleWish,compare,toggleCompare}){
+ return <article className="card"><div className="product-emoji" onClick={()=>go("product-"+p.id)} role="button" tabIndex="0" aria-label={"View "+p.name}>{p.emoji}</div><div className="cardbody"><span className="tag">{p.cat}</span><b>{p.name}</b><span className="muted">★ {p.rating} · {p.stock>0?(p.stock<5?"Only "+p.stock+" left":"In stock"):"Sold out"}</span><p className="muted">{p.desc}</p><div className="row spread" style={{marginTop:"auto"}}><span className="price">{money(p.price)}</span><div className="row"><button className="iconbtn" title="Wishlist" onClick={()=>toggleWish(p)}>{wishlist.includes(p.id)?"❤️":"♡"}</button><button className="iconbtn" title="Compare" onClick={()=>toggleCompare(p)}>{compare.includes(p.id)?"☑":"⇄"}</button><button className="btn small" disabled={!p.stock} onClick={()=>add(p)}>Add</button></div></div></div></article>
+}
+function Home(props){const top=[...props.products].sort((a,b)=>b.rating-a.rating).slice(0,4);return <><section className="hero"><span className="tag">THE NOOK COLLECTION</span><h1>Everyday things, thoughtfully chosen.</h1><p>Useful finds for work, home and everywhere in between. Discover your next favourite thing.</p><button className="btn" onClick={()=>props.go("shop")}>Explore the shop →</button></section><div className="row spread"><h2>Top rated picks</h2><button className="btn alt" onClick={()=>props.go("shop")}>View all products</button></div><div className="grid">{top.map(p=><ProductCard key={p.id} p={p} {...props}/>)}</div><section className="panel"><h3>Shop with confidence</h3><div className="row spread"><span>🚚 Demo order tracking</span><span>♡ Save favourites</span><span>🔒 Demo checkout</span></div></section></>}
+function Shop(props){
+ const [q,setQ]=useState("");const [cat,setCat]=useState("All");const [sort,setSort]=useState("featured");const [min,setMin]=useState("");const [max,setMax]=useState("");const [rating,setRating]=useState("0");const [page,setPage]=useState(1);const perPage=6;
+ const cats=["All",...new Set(props.products.map(p=>p.cat))];
+ const filtered=useMemo(()=>{let a=props.products.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+" "+p.desc).toLowerCase().includes(q.toLowerCase())&&p.price>=(min===""?0:Number(min))&&p.price<=(max===""?Infinity:Number(max))&&p.rating>=Number(rating));if(sort==="low")a.sort((x,y)=>x.price-y.price);if(sort==="high")a.sort((x,y)=>y.price-x.price);if(sort==="rating")a.sort((x,y)=>y.rating-x.rating);if(sort==="name")a.sort((x,y)=>x.name.localeCompare(y.name));return a},[props.products,cat,q,sort,min,max,rating]);
+ useEffect(()=>setPage(1),[q,cat,sort,min,max,rating]);
+ const pages=Math.max(1,Math.ceil(filtered.length/perPage));const shown=filtered.slice((page-1)*perPage,page*perPage);
+ const searchChange=v=>{setQ(v);if(v.trim())props.setRecentSearch(old=>[v.trim(),...old.filter(x=>x.toLowerCase()!==v.trim().toLowerCase())].slice(0,8))};
+ return <><h2>Shop all products</h2><div className="bar"><input className="in" placeholder="Search products…" value={q} onChange={e=>searchChange(e.target.value)}/><select className="in" value={cat} onChange={e=>setCat(e.target.value)}>{cats.map(c=><option key={c}>{c}</option>)}</select><input className="in" type="number" min="0" placeholder="Min price" value={min} onChange={e=>setMin(e.target.value)}/><input className="in" type="number" min="0" placeholder="Max price" value={max} onChange={e=>setMax(e.target.value)}/><select className="in" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option><option value="name">Name A–Z</option></select></div><div className="row spread"><label className="row muted">Minimum rating <select className="in" style={{width:110}} value={rating} onChange={e=>setRating(e.target.value)}><option value="0">Any</option><option value="4">4+ stars</option><option value="4.5">4.5+ stars</option></select></label><button className="btn ghost small" onClick={()=>{setQ("");setCat("All");setMin("");setMax("");setRating("0");setSort("featured")}}>Clear filters</button></div>
+ {props.recentSearch.length>0&&<div className="row muted" style={{margin:"10px 0"}}>Recent searches: {props.recentSearch.map(s=><button className="btn alt small" key={s} onClick={()=>setQ(s)}>{s}</button>)}</div>}
+ <p className="muted">{filtered.length} product(s) found</p>{shown.length?<div className="grid">{shown.map(p=><ProductCard key={p.id} p={p} {...props}/>)}</div>:<div className="empty">No products match those filters. Try clearing some filters.</div>}
+ <div className="pager"><button className="btn ghost" disabled={page===1} onClick={()=>setPage(p=>p-1)}>Previous</button><span className="muted">Page {page} of {pages}</span><button className="btn ghost" disabled={page===pages} onClick={()=>setPage(p=>p+1)}>Next</button></div></>;
+}
+function Detail({p,...props}){const [qty,setQty]=useState(1);if(!p)return <div className="empty">Product not found. <a href="#shop">Back to shop</a></div>;return <div className="two"><div className="product-emoji" style={{fontSize:150,borderRadius:16,cursor:"default"}}>{p.emoji}</div><div><span className="tag">{p.cat}</span><h1>{p.name}</h1><p className="muted">★ {p.rating} · {p.stock} in stock</p><p>{p.desc}</p><div className="price" style={{fontSize:30,margin:"18px 0"}}>{money(p.price)}</div><div className="row"><input className="in" type="number" min="1" max={p.stock} style={{width:90}} value={qty} onChange={e=>setQty(Math.max(1,Math.min(p.stock,Number(e.target.value)||1)))}/><button className="btn" disabled={!p.stock} onClick={()=>props.add(p,qty)}>Add to cart</button><button className="btn alt" onClick={()=>props.toggleWish(p)}>{props.wishlist.includes(p.id)?"♥ Saved":"♡ Wishlist"}</button><button className="btn ghost" onClick={()=>props.toggleCompare(p)}>Compare</button></div></div></div>}
+function Cart({lines,total,setCart,go}){if(!lines.length)return <><h2>Your cart</h2><div className="empty">Your cart is empty.</div><button className="btn" onClick={()=>go("shop")}>Browse products</button></>;const update=(id,qty)=>setCart(c=>qty<1?c.filter(x=>x.id!==id):c.map(x=>x.id===id?{...x,qty}:x));return <><h2>Your cart</h2><div className="panel tablewrap"><table><tbody>{lines.map(l=><tr key={l.id}><td style={{fontSize:28}}>{l.emoji}</td><td><b>{l.name}</b><div className="muted">{money(l.price)} each</div></td><td><div className="row"><button className="btn alt small" onClick={()=>update(l.id,l.qty-1)}>−</button>{l.qty}<button className="btn alt small" disabled={l.qty>=l.stock} onClick={()=>update(l.id,l.qty+1)}>+</button></div></td><td className="price">{money(l.price*l.qty)}</td><td><button className="btn ghost small" onClick={()=>update(l.id,0)}>Remove</button></td></tr>)}</tbody></table></div><div className="row spread"><h3>Total: {money(total)}</h3><button className="btn" onClick={()=>go("checkout")}>Proceed to checkout</button></div></>}
+function Checkout({lines,total,placeOrder,go}){const [form,setForm]=useState({name:"",email:"",address:""});const [errors,setErrors]=useState({});const change=k=>e=>setForm(f=>({...f,[k]:e.target.value}));const submit=()=>{const e={};if(form.name.trim().length<2)e.name="Enter your full name.";if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))e.email="Enter a valid email address.";if(form.address.trim().length<8)e.address="Enter a complete shipping address.";setErrors(e);if(!Object.keys(e).length)placeOrder(form)};if(!lines.length)return <div className="empty">Your cart is empty. <a href="#shop">Continue shopping</a></div>;return <><h2>Checkout</h2><div className="notice">Demo checkout only. No payment is collected. Do not enter real card details.</div><div className="two"><section className="panel"><h3>Shipping details</h3>{[["name","Full name"],["email","Email address"],["address","Shipping address"]].map(([k,label])=><div style={{margin:"12px 0"}} key={k}><label>{label}</label><input className="in" value={form[k]} onChange={change(k)} placeholder={label}/>{errors[k]&&<small style={{color:"#dc2626"}}>{errors[k]}</small>}</div>)}<button className="btn" onClick={submit}>Place demo order</button></section><section className="panel"><h3>Order summary</h3>{lines.map(l=><div className="row spread" key={l.id}><span>{l.emoji} {l.name} × {l.qty}</span><b>{money(l.price*l.qty)}</b></div>)}<hr/><h3 className="row spread"><span>Total</span><span>{money(total)}</span></h3></section></div></>}
+function Confirmed({order,go}){if(!order)return <div className="empty">No recent order. <a href="#shop">Shop</a></div>;return <section className="panel"><h2>✅ Order {order.id} confirmed</h2><p>Thank you, {order.customer}. Your demo order has been saved in this browser.</p><p><b>Total:</b> {money(order.total)} · <b>Status:</b> {order.status}</p><button className="btn" onClick={()=>go("orders")}>View my orders</button> <button className="btn alt" onClick={()=>go("shop")}>Continue shopping</button></section>}
+function Wishlist(props){const items=props.products.filter(p=>props.wishlist.includes(p.id));return <><h2>My wishlist</h2>{items.length?<div className="grid">{items.map(p=><ProductCard key={p.id} p={p} {...props}/>)}</div>:<div className="empty">No saved products yet. Tap the ♡ on a product to save it.</div>}</>}
+function Compare({products,toggleCompare,add}){return <><h2>Product comparison</h2><p className="muted">Choose up to four products using the ⇄ button on product cards.</p>{products.length<2?<div className="empty">Select at least two products to compare. <a href="#shop">Browse products</a></div>:<div className="panel tablewrap"><table><thead><tr><th>Specification</th>{products.map(p=><th key={p.id}>{p.name}</th>)}</tr></thead><tbody>{[["Image",p=>p.emoji],["Category",p=>p.cat],["Price",p=>money(p.price)],["Rating",p=>"★ "+p.rating],["Stock",p=>p.stock>0?p.stock+" available":"Sold out"],["Description",p=>p.desc]].map(([label,fn])=><tr key={label}><th>{label}</th>{products.map(p=><td key={p.id}>{fn(p)}</td>)}</tr>)}<tr><th>Actions</th>{products.map(p=><td key={p.id}><button className="btn small" disabled={!p.stock} onClick={()=>add(p)}>Add to cart</button> <button className="btn ghost small" onClick={()=>toggleCompare(p)}>Remove</button></td>)}</tr></tbody></table></div>}</>}
+function OrdersPage({orders}){return <><h2>My order history</h2><p className="muted">Orders placed in this browser are shown here. Seed/demo orders are included for demonstration.</p>{orders.length?<div className="panel tablewrap"><table><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>{[...orders].reverse().map(o=><tr key={o.id}><td><b>{o.id}</b><div className="muted">{o.customer}</div></td><td>{o.date}</td><td>{o.items.map(i=>i.name+" × "+i.qty).join(", ")}</td><td>{money(o.total)}</td><td><span className="tag">{o.status}</span></td></tr>)}</tbody></table></div>:<div className="empty">You have not placed any orders yet.</div>}</>
+}
+function Admin({products,orders,setProducts,setOrders,toast}){const blank={name:"",cat:"Electronics",price:"",stock:"",emoji:"📦",rating:4.5,desc:""};const [form,setForm]=useState(blank);const [editId,setEditId]=useState(null);const [period,setPeriod]=useState("all");const revenue=orders.reduce((s,o)=>s+o.total,0);const units=orders.reduce((s,o)=>s+o.items.reduce((a,i)=>a+i.qty,0),0);const categories={};orders.forEach(o=>o.items.forEach(i=>categories[i.cat]=(categories[i.cat]||0)+i.price*i.qty));const colors=["var(--ac)","#e9a36f","#829b85","#8c83bd","#d2b45b"];const months=Array.from({length:6},(_,i)=>{const d=new Date();d.setMonth(d.getMonth()-5+i);const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return {label:d.toLocaleString("en",{month:"short"}),value:orders.filter(o=>o.date?.slice(0,7)===key).reduce((s,o)=>s+o.total,0)}});const maxMonth=Math.max(1,...months.map(m=>m.value));const addOrUpdate=()=>{const p={...form,name:form.name.trim(),price:Number(form.price),stock:Number(form.stock),rating:Number(form.rating)};if(!p.name||!Number.isFinite(p.price)||p.price<=0||!Number.isInteger(p.stock)||p.stock<0){toast("Enter a name, positive price and valid stock",true);return}if(editId){setProducts(ps=>ps.map(x=>x.id===editId?{...p,id:editId}:x));toast("Product updated")}else{setProducts(ps=>[...ps,{...p,id:Date.now()}]);toast("Product added")}setForm(blank);setEditId(null)};return <><h2>Admin dashboard</h2><div className="stats"><div className="stat"><span className="muted">Total revenue</span><b>{money(revenue)}</b></div><div className="stat"><span className="muted">Orders</span><b>{orders.length}</b></div><div className="stat"><span className="muted">Units sold</span><b>{units}</b></div><div className="stat"><span className="muted">Products</span><b>{products.length}</b></div><div className="stat"><span className="muted">Low stock (under 5)</span><b>{products.filter(p=>p.stock<5).length}</b></div></div>
+ <div className="chartgrid"><section className="chartbox"><h3>Revenue by month</h3><div className="bars">{months.map(m=><div className="barcol" key={m.label}><small className="muted">{m.value?money(m.value):""}</small><div className="barfill" style={{height:(m.value/maxMonth*130)+"px"}}/><span className="barlabel">{m.label}</span></div>)}</div><p className="muted">Based on saved order dates; empty months display zero.</p></section>
+ <section className="chartbox"><h3>Sales by category</h3>{Object.keys(categories).length?<div className="donutrow"><div className="donut" style={{background:`conic-gradient(${Object.entries(categories).map(([k,v],i)=>`${colors[i%colors.length]} ${Object.values(categories).slice(0,Object.keys(categories).indexOf(k)).reduce((a,b)=>a+b,0)/revenue*100}% ${Object.values(categories).slice(0,Object.keys(categories).indexOf(k)+1).reduce((a,b)=>a+b,0)/revenue*100}%`).join(",")})`}}></div><div className="legend">{Object.entries(categories).map(([k,v],i)=><div key={k}><span style={{"--ac":colors[i%colors.length]}}>{k}: {money(v)}</span></div>)}</div></div>:<div className="empty">No category sales yet.</div>}</section></div>
+ <section className="panel"><h3>{editId?"Edit product":"Add a product"}</h3><div className="fieldgrid"><input className="in" placeholder="Product name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/><input className="in" placeholder="Category" value={form.cat} onChange={e=>setForm({...form,cat:e.target.value})}/><input className="in" type="number" min="0.01" placeholder="Price" value={form.price} onChange={e=>setForm({...form,price:e.target.value})}/><input className="in" type="number" min="0" step="1" placeholder="Stock" value={form.stock} onChange={e=>setForm({...form,stock:e.target.value})}/><input className="in" placeholder="Emoji" value={form.emoji} onChange={e=>setForm({...form,emoji:e.target.value})}/><input className="in" type="number" min="0" max="5" step=".1" placeholder="Rating" value={form.rating} onChange={e=>setForm({...form,rating:e.target.value})}/></div><textarea className="in" rows="2" placeholder="Description" value={form.desc} onChange={e=>setForm({...form,desc:e.target.value})}/><div className="row" style={{marginTop:10}}><button className="btn" onClick={addOrUpdate}>{editId?"Save changes":"Add product"}</button>{editId&&<button className="btn ghost" onClick={()=>{setForm(blank);setEditId(null)}}>Cancel</button>}</div></section>
+ <section className="panel tablewrap"><h3>Product inventory</h3><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody>{products.map(p=><tr key={p.id}><td>{p.emoji} {p.name}</td><td>{p.cat}</td><td>{money(p.price)}</td><td>{p.stock}</td><td><button className="btn alt small" onClick={()=>{setForm({...p,price:String(p.price),stock:String(p.stock)});setEditId(p.id);window.scrollTo(0,0)}}>Edit</button> <button className="btn ghost small" onClick={()=>{if(confirm("Delete "+p.name+"?")){setProducts(ps=>ps.filter(x=>x.id!==p.id));toast("Product deleted")}}}>Delete</button></td></tr>)}</tbody></table></section>
+ <section className="panel tablewrap"><h3>Order management</h3><table><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>{[...orders].reverse().map(o=><tr key={o.id}><td>{o.id}</td><td>{o.date}</td><td>{o.customer}</td><td>{money(o.total)}</td><td><select className="in" value={o.status} onChange={e=>{setOrders(os=>os.map(x=>x.id===o.id?{...x,status:e.target.value}:x));toast("Order status updated")}}>{["Processing","Shipped","Delivered","Cancelled"].map(s=><option key={s}>{s}</option>)}</select></td></tr>)}</tbody></table></section></>}
+function Chat({products,add,toast}){const welcome={r:"b",t:"Hi! I'm Nook's shopping assistant. Ask me about products, prices or recommendations.",time:new Date().toISOString()};const [msgs,setMsgs]=useState(()=>read("nk_chat",[welcome]));const [value,setValue]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");const end=useRef(null);useEffect(()=>{save("nk_chat",msgs);end.current?.scrollIntoView({behavior:"smooth"})},[msgs,busy]);const localReply=q=>{const text=q.toLowerCase();const hit=products.filter(p=>text.includes(p.name.toLowerCase())||text.includes(p.cat.toLowerCase()));const budget=text.match(/under\s*\$?(\d+)/);if(budget){const list=products.filter(p=>p.price<=Number(budget[1])&&p.stock>0);return list.length?"Products under $"+budget[1]+": "+list.map(p=>p.name+" ("+money(p.price)+")").join(", "):"No in-stock products found under that price."}if(hit.length)return hit.map(p=>p.name+" — "+money(p.price)+", "+p.stock+" in stock. "+p.desc).join("\\n");if(/recommend|best|popular|suggest/.test(text))return "Top rated: "+[...products].sort((a,b)=>b.rating-a.rating).slice(0,3).map(p=>p.name+" (★"+p.rating+", "+money(p.price)+")").join(", ");return "I can help with product details, prices and recommendations. Try asking for sports items, top-rated products or items under $50."};const send=async e=>{e?.preventDefault();const q=value.trim();if(!q||busy)return;const history=[...msgs,{r:"u",t:q,time:new Date().toISOString()}];setMsgs(history);setValue("");setBusy(true);setError("");let answer="";try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);const response=await fetch(API_URL+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(1).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t})),catalog:products.map(p=>({name:p.name,category:p.cat,price:p.price,stock:p.stock,rating:p.rating,about:p.desc}))}),signal:controller.signal});clearTimeout(timeout);if(!response.ok)throw new Error("Chat service returned "+response.status);const data=await response.json();answer=data.reply||"";if(!answer)throw new Error("Empty response")}catch(err){answer=localReply(q);setError("AI service unavailable; showing the built-in product assistant instead.");}setMsgs(old=>[...old,{r:"b",t:answer,time:new Date().toISOString()}]);setBusy(false)};const clear=()=>{if(confirm("Clear this conversation?")){setMsgs([welcome]);setError("");toast("Chat history cleared")}};const suggestions=["Show top-rated products","Anything under $50?","Recommend electronics"];return <section className="chat"><div className="chathead"><b>🤖 Nook assistant</b><button className="btn small alt" onClick={clear}>Clear chat</button></div><div className="messages">{msgs.map((m,i)=><div className={"bubble "+(m.r==="u"?"user":"bot")} key={i}>{m.t}<div style={{fontSize:10,opacity:.65,marginTop:4}}>{new Date(m.time||Date.now()).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</div></div>)}{busy&&<div className="bubble bot typing">Typing</div>}<div ref={end}/></div>{error&&<div className="muted" style={{padding:"0 10px 6px"}}>{error}</div>}<div className="suggestions">{suggestions.map(s=><button className="btn alt small" key={s} onClick={()=>{setValue(s)}}>{s}</button>)}</div><form className="chatform" onSubmit={send}><input className="in" placeholder="Ask about a product…" value={value} onChange={e=>setValue(e.target.value)}/><button className="btn" disabled={busy||!value.trim()}>Send</button></form></section>}
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
-</script></body></html>
+</script>
+</body>
+</html>
